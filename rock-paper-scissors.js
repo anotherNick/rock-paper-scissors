@@ -1,34 +1,35 @@
 /* FUNCTION getComputerChoice
-SET VAR randomNumber = random positive number <= 100
-use randomNumber and intervals of 33 to select rock, paper, or scissors
-RETURN result
-ENDFUNCTION
+Generate a random selection for the computer.
 */
 
 function getComputerChoice(){
+
     const randomNumber = Math.floor(Math.random() * 100);
 
     if(randomNumber < 33){
+
         return("rock");
+
     }else if(randomNumber >= 33 && randomNumber <= 66){
+
         return("paper");
+
     }else{
+
         return("scissors");
+
     }
 }
 
 /* FUNCTION getHumanChoice
-SET VAR msg = User input instructions
-PROMPT user input
-VALIDATE rock, paper, or scissors: case insensitive
-RETURN lowercase validated input
-ENDFUNCTION
+Prompt human player for selection and return only valid choices.
 */
 
 function getHumanChoice(){
     
     const msg = "Type 'rock', 'paper', or 'scissors' to play!";
     let result = window.prompt(msg);
+
     result = result.toLowerCase();
 
     switch(result){
@@ -36,8 +37,9 @@ function getHumanChoice(){
         case "rock":
         case "paper":
         case "scissors":
-            return result;
-            break;
+ 
+           return result;
+           break;
         
     }
 }
@@ -45,10 +47,7 @@ function getHumanChoice(){
 
 
 /* FUNCTION playGame
-SET score variables to 0
-FOR 5 loops
-    GET selections
-    CALL playRound
+Play 5 rounds of Rock, Paper, Scissors, and keep score.
 */
 
 function playGame(){
@@ -56,12 +55,8 @@ function playGame(){
     let humanScore = 0;
     let computerScore = 0;
 
-    /* FUNCTION: playRound(humanChoice, computerChoice)
-    EVALUATE win, lose, or draw.
-    SET VAR msg = round status
-    LOG status message to user
-    INCREMENT humanScore or computerScore score if there is a winner.
-    ENDFUNCTION
+    /* FUNCTION playRound
+    Given player choices, decide winner, print result, and update scores.
     */
 
     function playRound(humanChoice, computerChoice){
@@ -73,7 +68,6 @@ function playGame(){
             
             console.log(msg)
         
-        // If it's not a draw, update score and log status.
         }else{
             
             // Human Wins
@@ -127,8 +121,10 @@ function playGame(){
     }
 
     for(i = 0; i < 5; i++){
+        
         const humanSelection = getHumanChoice();
         const computerSelection = getComputerChoice();
+
         playRound(humanSelection, computerSelection);
     }
 
