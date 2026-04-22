@@ -7,10 +7,25 @@
     <title>Rock, Paper, Scissors</title>
 </head>
 <body>
-    <button id="rock">Rock</button>
-    <button id="paper">Paper</button>
-    <button id="scissors">Scissors</button>
-    <div id="messages"></div>
+    <div id="buttons">
+        <h1>Click a button to play Rock, Paper, Scissors!</h1>
+        <div id="rules">
+            <p>
+                Click a button to make your choice, and the computer will choose randomly. First player to 5 points wins!
+            </p>
+        </div>
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissors">Scissors</button>
+    </div>
+    <div id="messages">
+        <div id="scores">
+            Player: <span id="human-score">0</span>
+            Computer: <span id="computer-score">0</span>
+        </div>
+        <div id="round-result"></div>
+        <h1 id="game-result"></h1>
+    </div>
     
 </body>
 </html>
